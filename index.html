@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herramientas Tecnológicas para la Educación Física</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#F4F7F6; --surface:#FFFFFF; --ink:#14212A; --muted:#4A5B66; --line:#D3DCD9;
+  --court:#0B6B5A; --court-soft:#DCEFE9; --whistle:#F2B705; --focus:#0B4FD6;
+  --c-planificar:#2B6CA3; --c-contenidos:#7B4FAE; --c-evaluar:#B5440F; --c-rendimiento:#0B6B5A; --c-comunicacion:#A32D5B; --c-formacion:#6A6A1F;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --text:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E1A1E; --surface:#15262C; --ink:#E7EFEC; --muted:#A8B8B3; --line:#2A3E44;
+    --court:#52C7AB; --court-soft:#17352F; --whistle:#F2B705; --focus:#8DB4FF;
+    --c-planificar:#6FA8DC; --c-contenidos:#B592E0; --c-evaluar:#F0955F; --c-rendimiento:#52C7AB; --c-comunicacion:#E58AB0; --c-formacion:#C9C96A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E1A1E; --surface:#15262C; --ink:#E7EFEC; --muted:#A8B8B3; --line:#2A3E44;
+  --court:#52C7AB; --court-soft:#17352F; --whistle:#F2B705; --focus:#8DB4FF;
+  --c-planificar:#6FA8DC; --c-contenidos:#B592E0; --c-evaluar:#F0955F; --c-rendimiento:#52C7AB; --c-comunicacion:#E58AB0; --c-formacion:#C9C96A;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.0625rem;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Cabecera */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface)}
+.hero svg.cancha{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:min(620px,80vw);height:auto;opacity:.16;pointer-events:none}
+.hero svg.cancha *{fill:none;stroke:var(--court);stroke-width:3}
+.hero .wrap{position:relative;padding-top:44px;padding-bottom:40px}
+.etiqueta{display:inline-block;background:var(--whistle);color:#14212A;font-weight:700;font-size:.9rem;padding:3px 10px;border-radius:3px;margin-bottom:16px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;margin:0 0 14px;max-width:14ch;letter-spacing:.005em}
+.hero p.lead{max-width:56ch;font-size:1.15rem;color:var(--muted);margin:0 0 24px}
+.hero p.autor{margin:-8px 0 24px;font-weight:600;color:var(--ink)}
+.buscar{display:flex;gap:8px;max-width:560px}
+.buscar input{flex:1;min-width:0;font:inherit;padding:13px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.buscar input::placeholder{color:var(--muted)}
+.btn{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:6px}
+.btn.sec{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+
+.dispositivos{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px;max-width:62ch;color:var(--muted);font-size:.98rem}
+.dispositivos strong{color:var(--ink)}
+
+/* Estructura */
+.layout{display:grid;grid-template-columns:300px 1fr;gap:36px;padding:24px 0 56px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr;gap:18px}}
+
+aside .panel{position:sticky;top:16px}
+@media (max-width:860px){aside .panel{position:static}}
+h2{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.1;margin:0 0 10px}
+.cats{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.cats li{border-bottom:1px solid var(--line)}
+.cat{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 6px 12px 0;cursor:pointer;position:relative}
+.cat::before{content:"";width:6px;align-self:stretch;border-radius:3px;background:var(--cc,var(--muted))}
+.cat .nombre{flex:1;font-weight:600}
+.cat .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem}
+.cat[aria-pressed="true"]{background:var(--court-soft)}
+.cat[aria-pressed="true"] .nombre{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cat:hover{background:var(--court-soft)}
+
+.filtros{display:grid;gap:12px}
+.filtros label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
+.filtros select{font:inherit;padding:10px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.check{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--court)}
+details.movil>summary{cursor:pointer;font-weight:700;list-style:none}
+@media (min-width:861px){details.movil>summary{display:none}}
+
+/* Resultados */
+.estado{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.estado p{margin:0;color:var(--muted)}
+.lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ficha{border-bottom:1px solid var(--line);position:relative;background:var(--surface)}
+.ficha::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--cc)}
+.ficha-btn{width:100%;display:block;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:16px 16px 16px 24px}
+.ficha-btn:hover{background:var(--court-soft)}
+.grupo-tit{position:relative;padding:22px 16px 10px 24px;background:var(--bg);border-bottom:2px solid var(--cc)}
+.grupo-tit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--cc)}
+.grupo-tit h3{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.15;margin:0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.grupo-n{font-family:var(--text);font-size:.9rem;font-weight:600;color:var(--muted)}
+.grupo-tit p{margin:2px 0 0;color:var(--muted)}
+.fila1{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ficha .nom{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.1;margin:0}
+.resumen{margin:4px 0 8px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--bg);color:var(--muted)}
+.mas{display:inline-block;margin-top:8px;font-weight:600;color:var(--court)}
+.detalle{padding:4px 24px 22px 24px;display:none;max-width:78ch}
+.ficha.abierta .detalle{display:block}
+.detalle h4{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:16px 0 4px}
+.detalle ul{margin:0;padding-left:20px}
+.detalle dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}
+.detalle dt{font-weight:600}
+.detalle dd{margin:0}
+.ir{display:inline-block;margin-top:14px;text-decoration:none;background:var(--court);color:#fff;font-weight:700;padding:10px 16px;border-radius:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ir{color:#0E1A1E}}
+:root[data-theme="dark"] .ir{color:#0E1A1E}
+.vacio{border:2px dashed var(--line);border-radius:8px;padding:22px;margin-top:14px;background:var(--surface)}
+.vacio p{margin:0 0 10px}
+
+
+/* Mapa curricular */
+.mapa{border-top:2px solid var(--ink);padding:34px 0 20px}
+.mapa p.nota{max-width:78ch;color:var(--muted);margin:0 0 14px}
+.mapa .barra{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.mapa select{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.tabla-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.mp{border-collapse:collapse;width:100%;min-width:980px;font-size:.98rem}
+table.mp th{text-align:left;background:var(--court-soft);padding:10px 12px;font-weight:700;border-bottom:2px solid var(--ink);position:sticky;top:0}
+table.mp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.mp tr.nueva td:first-child{box-shadow:inset 5px 0 0 var(--whistle)}
+.ajuste{display:block;font-size:.86rem;color:var(--muted);margin-top:3px}
+.comp b{display:block}
+.leyenda{max-width:78ch;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-left:6px solid var(--court);border-radius:0 6px 6px 0;background:var(--surface);font-size:.98rem}
+.leyenda p{margin:0 0 6px}.leyenda p:last-child{margin:0}
+.aviso-chip{border-color:var(--whistle);background:var(--court-soft);color:var(--ink);font-weight:600}
+.nota-ficha{border-left:6px solid var(--whistle);background:var(--court-soft);padding:2px 16px 10px;border-radius:0 6px 6px 0;margin-top:14px}
+.nota-ficha h4{margin:10px 0 2px}
+.nota-ficha p{margin:0}
+.fuentes{margin-top:16px;max-width:90ch}
+.fuentes summary{cursor:pointer;font-weight:700}
+.fuentes ul{margin:8px 0 0;padding-left:20px}
+.fuentes li{margin:0 0 4px}
+.fuentes p{color:var(--muted);font-size:.95rem;margin:10px 0 0}
+.linkficha{font:inherit;font-weight:700;color:var(--court);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-top:22px;padding-bottom:30px;color:var(--muted);font-size:.95rem}
+footer p{margin:0 0 6px;max-width:80ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="cancha" viewBox="0 0 600 400" aria-hidden="true"><rect x="10" y="10" width="580" height="380"/><line x1="300" y1="10" x2="300" y2="390"/><circle cx="300" cy="200" r="62"/><rect x="10" y="110" width="96" height="180"/><rect x="494" y="110" width="96" height="180"/></svg>
+  <div class="wrap">
+    <span class="etiqueta">Educación Física · zona norte, Distrito Educativo 08-04</span>
+    <h1>Herramientas tecnológicas para tus clases</h1>
+    <p class="lead">Encuentra aplicaciones y recursos digitales para planificar, enseñar, evaluar y dar seguimiento al movimiento de tus estudiantes. Todo en español y pensado para usar desde el celular.</p>
+    <p class="autor">Autor: Lic. Joselvin Martín Díaz Sirí</p>
+    <form class="buscar" role="search" id="formBusqueda">
+      <label class="sr" for="q">Buscar una herramienta</label>
+      <input id="q" type="search" placeholder="Busca por nombre o por lo que necesitas hacer" autocomplete="off">
+      <button class="btn" type="submit">Buscar</button>
+    </form>
+    <ul class="dispositivos" aria-label="Cómo usar el repositorio">
+      <li><strong>En el celular:</strong> toca “Categorías y filtros” para elegir una categoría y ver las fichas.</li>
+      <li><strong>En la computadora:</strong> usa el panel de la izquierda y el mapa curricular al final de la página.</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <aside aria-label="Categorías y filtros">
+      <div class="panel">
+        <details class="movil" id="detallesFiltros" open>
+          <summary>Categorías y filtros</summary>
+          <h2>Para qué la necesitas</h2>
+          <ul class="cats" id="listaCats"></ul>
+          <h2>Filtrar por</h2>
+          <div class="filtros">
+            <label>Nivel
+              <select id="fNivel"><option value="">Todos los niveles</option><option value="Primario">Primario</option><option value="Secundario">Secundario</option></select>
+            </label>
+            <label>Costo
+              <select id="fCosto"><option value="">Cualquier costo</option><option value="Gratis">Gratis</option><option value="Gratis con límites">Gratis con límites</option><option value="Consultar el costo">Consultar el costo</option></select>
+            </label>
+            <label>Dispositivo
+              <select id="fDisp"><option value="">Cualquier dispositivo</option><option value="Celular">Celular</option><option value="Computadora">Computadora</option></select>
+            </label>
+            <label class="check"><input type="checkbox" id="fSinNet"> Funciona sin internet</label>
+            <button class="btn sec" type="button" id="limpiar">Quitar filtros</button>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <section aria-labelledby="tituloRes">
+      <div class="estado">
+        <h2 id="tituloRes">Todas las herramientas</h2>
+        <p id="contador" aria-live="polite"></p>
+      </div>
+      <ul class="lista" id="lista"></ul>
+      <div id="mensaje"></div>
+    </section>
+  </div>
+  <section class="mapa" id="mapa" aria-labelledby="tMapa">
+    <h2 id="tMapa">Mapa curricular</h2>
+    <p class="nota"><strong>Revisado en noviembre de 2026 contra los documentos oficiales del MINERD</strong> que aparecen al final de la tabla. Relaciona cada nivel y ciclo con un contenido de Educación Física, un componente de la competencia científica y tecnológica, una herramienta y un uso pedagógico. La asignación de cada herramienta a un componente es una propuesta pedagógica, no una equivalencia establecida por el Ministerio. Las filas con barra amarilla son propuestas nuevas; las marcadas como “ajustada” cambiaron porque la herramienta original ya no está disponible.</p>
+    <div class="leyenda">
+      <p><strong>Cómo leer la tabla.</strong> La Competencia Científica y Tecnológica tiene dos componentes en el currículo dominicano: <strong>Componente 1</strong>, “Ofrece explicaciones científicas de fenómenos naturales y sociales”, y <strong>Componente 2</strong>, “Aplica y comunica ideas y conceptos del conocimiento científico”. Cada fila indica uno de ellos y, junto a él, una acción descrita en el nivel de dominio II (Primaria) o III (Secundaria).</p>
+      <p>Debajo aparece la competencia específica o el indicador de logro de Educación Física que respalda el contenido, con el grado entre paréntesis. En los registros de grado, las competencias específicas del área se agrupan por competencia fundamental; en Primaria hay tres y en Secundaria, siete. <strong>Apoyo al docente</strong> marca herramientas para planificar, comunicar o preparar la clase, que no desarrollan por sí solas un componente en el estudiante.</p>
+    </div>
+    <div class="barra">
+      <label for="mNivel"><strong>Nivel</strong></label>
+      <select id="mNivel"><option value="">Todos los niveles</option><option value="Primaria">Primaria</option><option value="Secundaria">Secundaria</option><option value="Todos los niveles">Todos los niveles (transversal)</option></select>
+    </div>
+    <div class="tabla-scroll"><table class="mp"><thead><tr><th scope="col">Nivel y ciclo</th><th scope="col">Competencia científica y tecnológica (componente) y respaldo en Educación Física</th><th scope="col">Contenido de Educación Física</th><th scope="col">Herramienta</th><th scope="col">Uso pedagógico</th></tr></thead><tbody id="mapaCuerpo"></tbody></table></div>
+    <details class="fuentes">
+      <summary>Documentos oficiales consultados</summary>
+      <ul>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/PnHJ-bases-de-la-revision-y-actualizacion-curricularpdf.pdf" target="_blank" rel="noopener noreferrer">Bases de la Revisión y Actualización Curricular (MINERD, 2016): competencia científica y tecnológica, componentes y niveles de dominio</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/2fPZ-naturaleza-de-las-areas-curriculares-2020-web-1pdf.pdf" target="_blank" rel="noopener noreferrer">Naturaleza de las áreas curriculares (MINERD, 2020): área de Educación Física, competencias específicas y aporte a las competencias fundamentales</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/RtcE-diseno-curricular-del-nivel-secundario-primer-ciclopdf.pdf" target="_blank" rel="noopener noreferrer">Diseño curricular del Nivel Secundario, primer ciclo: contenidos de Educación Física de 1.º a 3.º</a></li>
+        <li><a href="https://minerd.gob.do/docs/direccion-general-de-educacion-primaria/VFXG-diseno-curricular-nivel-primario-segundo-ciclopdf.pdf" target="_blank" rel="noopener noreferrer">Diseño curricular del Nivel Primario, segundo ciclo: Educación Física de 4.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/Pl87-registro-1er-grado-nivel-primariopdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Primaria 1.º</a></li>
+        <li><a href="https://www.minerd.gob.do/docs/direccion-general-de-educacion-primaria/knT9-registro-2do-grado-nivel-primariopdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Primaria 2.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/lHCB-registro-3er-grado-nivel-primariopdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Primaria 3.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/oLbB-registro-4to-grado-nivel-primariopdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Primaria 4.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/BzXx-registro-5to-grado-nivel-primariopdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Primaria 5.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/7Ov3-registro-6to-grado-nivel-primariopdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Primaria 6.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/rbjE-registro-1er-grado-sec-generalpdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Secundaria 1.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/i8Wa-registro-2do-grado-sec-generalpdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Secundaria 2.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/oajE-registro-3er-grado-sec-generalpdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Secundaria 3.º</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/T5r8-registro-4to-grado-sec-academicapdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Secundaria 4.º (modalidad académica)</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/8Ny5-registro-5to-grado-sec-academicapdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Secundaria 5.º (modalidad académica)</a></li>
+        <li><a href="https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/8KXH-registro-6to-grado-sec-academicapdf.pdf" target="_blank" rel="noopener noreferrer">Registro de grado, Secundaria 6.º (modalidad académica)</a></li>
+      </ul>
+      <p>El diseño curricular y la naturaleza del área organizan las competencias específicas en tres por nivel (en Secundaria: dominio motriz y comunicación corporal; sociomotricidad, recreación y salud; aptitud física y deportiva), y los registros de grado las redactan de otra forma. Aquí se usa la redacción del registro de cada grado. Los documentos se actualizan: confirma siempre la versión vigente en el sitio del MINERD.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Autor:</strong> Lic. Joselvin Martín Díaz Sirí. Propuesta derivada de una tesis de la Maestría en Gestión de la Educación Física y el Deporte (UASD), sobre el uso de herramientas tecnológicas en la zona norte del Distrito Educativo 08-04, Santiago.</p>
+    <p>Para abrirlo como una aplicación en el celular: en Chrome (Android) toca el menú y elige “Añadir a pantalla de inicio”; en Safari (iPhone) toca Compartir y elige “Añadir a pantalla de inicio”.</p>
+    <p>Costos y límites revisados en noviembre de 2026. Los costos, límites y funciones de cada herramienta cambian con el tiempo: confírmalos en el sitio oficial antes de usarla con tus estudiantes. Si trabajas con menores, revisa las normas de privacidad del centro.</p>
+  </div>
+</footer>
+
+<script>
+var CATS = [
+  {id:"planificar", nombre:"Planificar y gestionar las clases", color:"var(--c-planificar)", desc:"Organizar unidades, materiales y tareas."},
+  {id:"contenidos", nombre:"Mostrar y crear contenidos", color:"var(--c-contenidos)", desc:"Mostrar técnicas y reglas, y crear materiales propios."},
+  {id:"aula", nombre:"Aula invertida y contenido curricular", color:"#1B8A8F", desc:"Preparar videos con preguntas y encontrar materiales alineados al currículo."},
+  {id:"evaluar", nombre:"Evaluar y retroalimentar", color:"var(--c-evaluar)", desc:"Medir aprendizajes y dar devolución a los estudiantes."},
+  {id:"rendimiento", nombre:"Seguimiento del rendimiento físico", color:"var(--c-rendimiento)", desc:"Registrar y analizar el desempeño y la técnica."},
+  {id:"estilo", nombre:"Estilo de vida activo y juegos de movimiento", color:"#E64980", desc:"Motivar la actividad física y practicar ritmo y coordinación."},
+  {id:"orientacion", nombre:"Carreras de orientación y códigos QR", color:"#2F9E44", desc:"Crear y leer los códigos QR de los puestos de control y registrar el recorrido."},
+  {id:"cuerpo", nombre:"Cuerpo humano y simuladores", color:"#868E96", desc:"Mostrar músculos y experimentar con simulaciones."},
+  {id:"comunicacion", nombre:"Comunicación y colaboración", color:"var(--c-comunicacion)", desc:"Mantener el contacto con estudiantes y trabajar en equipo."},
+  {id:"investigar", nombre:"Investigar y buscar información", color:"#C58A2A", desc:"Encontrar estudios y datos confiables sobre actividad física y salud."},
+  {id:"formacion", nombre:"Formación docente", color:"var(--c-formacion)", desc:"Aprender a integrar la tecnología en tus clases."}
+];
+
+var FICHAS = [
+  {id:"classroom", nombre:"Google Classroom", cat:"planificar",
+   resumen:"Aula virtual para publicar planificaciones, materiales y tareas, y recibir trabajos de los estudiantes.",
+   que:"Plataforma de Google para organizar clases en línea: publicar anuncios y tareas, adjuntar documentos y videos, y calificar entregas.",
+   uso:["Publicar la planificación de la unidad y los criterios de evaluación.","Pedir a los estudiantes que envíen un video corto de un ejercicio realizado en casa.","Compartir rúbricas y guías de calentamiento."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://classroom.google.com"},
+  {id:"youtube", nombre:"YouTube", cat:"contenidos",
+   resumen:"Videos para demostrar técnicas, juegos y rutinas, y listas de reproducción para organizar una unidad.",
+   que:"Plataforma de videos. Sirve como biblioteca de demostraciones y también para que el docente publique sus propios videos.",
+   uso:["Armar una lista de reproducción por unidad didáctica.","Mostrar la técnica de un gesto deportivo antes de practicarlo.","Revisar el contenido y su calidad antes de usarlo en clase."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con anuncios; algunas funciones requieren suscripción.", disp:["Celular","Computadora"], internet:true,
+   url:"https://www.youtube.com"},
+  {id:"canva", nombre:"Canva", cat:"contenidos",
+   resumen:"Diseño de carteles, infografías y tarjetas con plantillas listas para usar.",
+   que:"Herramienta de diseño gráfico en línea con plantillas para presentaciones, afiches e imágenes.",
+   uso:["Hacer carteles con las reglas de un juego o deporte.","Preparar tarjetas de estaciones para un circuito de ejercicios.","Elaborar reconocimientos de participación."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"La versión gratuita general incluye plantillas, y algunas funciones son de pago. Canva para Educación es gratis para docentes de primaria y secundaria que verifiquen su cargo, con el correo institucional o con un documento de la escuela.", disp:["Celular","Computadora"], internet:true,
+   url:"https://www.canva.com"},
+  {id:"forms", nombre:"Google Forms", cat:"evaluar",
+   resumen:"Formularios para hacer cuestionarios, autoevaluaciones y registros, con resultados en una hoja de cálculo.",
+   que:"Herramienta de Google para crear formularios y cuestionarios que se responden desde el celular y se resumen automáticamente.",
+   uso:["Aplicar una autoevaluación al terminar la unidad.","Registrar hábitos de actividad física de los estudiantes.","Hacer un cuestionario corto de reglas y conceptos."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://forms.google.com"},
+  {id:"kahoot", nombre:"Kahoot!", cat:"evaluar",
+   resumen:"Juegos de preguntas en los que el grupo responde desde sus celulares, útiles para repasar y motivar.",
+   que:"Plataforma de aprendizaje basada en juegos de preguntas con puntaje y ranking en tiempo real.",
+   uso:["Repasar reglas, vocabulario deportivo o hábitos saludables antes de la práctica.","Cerrar una clase con una ronda corta de preguntas.","Evaluar de forma lúdica lo aprendido en una unidad."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito permite preguntas de opción múltiple y hasta 40 jugadores por partida. Los planes de pago empiezan en unos US$4 al mes con pago anual.", disp:["Celular","Computadora"], internet:true,
+   url:"https://kahoot.com"},
+  {id:"kinovea", nombre:"Kinovea", cat:"rendimiento",
+   resumen:"Programa gratuito para analizar videos de movimiento en cámara lenta y comparar dos ejecuciones.",
+   que:"Software de código abierto para analizar la técnica deportiva a partir de videos: reproducción cuadro a cuadro, dibujo de líneas y ángulos, y comparación de dos videos.",
+   uso:["Mostrar al grupo, en cámara lenta, un gesto como el salto o el lanzamiento.","Comparar la ejecución de un estudiante con un modelo.","Medir ángulos para corregir la postura."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Software libre. Se instala en una computadora con Windows.", disp:["Computadora"], internet:false,
+   url:"https://www.kinovea.org"},
+  {id:"padlet", nombre:"Padlet", cat:"comunicacion",
+   resumen:"Muros colaborativos donde los estudiantes aportan ideas, fotos y videos.",
+   que:"Tablero en línea para publicar y organizar textos, imágenes y enlaces entre varias personas.",
+   uso:["Armar entre todos un banco de ideas de juegos.","Recoger la reflexión final de la clase en un mural.","Compartir fotos del trabajo de cada equipo."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito permite 3 muros (padlets) y archivos de hasta 20 MB. Los planes de pago quitan el límite de muros.", disp:["Celular","Computadora"], internet:true,
+   url:"https://padlet.com"},
+  {id:"whatsapp", nombre:"WhatsApp (grupos de clase)", cat:"comunicacion",
+   resumen:"Mensajería para recordatorios, avisos y retos de actividad física con el grupo.",
+   que:"Aplicación de mensajería muy usada en las comunidades, que permite crear grupos para enviar avisos, imágenes y videos cortos.",
+   uso:["Enviar recordatorios del material para la próxima clase.","Proponer un reto semanal de actividad física.","Acordar con las familias normas claras de uso del grupo."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Consume datos móviles.", disp:["Celular"], internet:true,
+   url:"https://www.whatsapp.com"},
+  {id:"genially", nombre:"Genially", cat:"contenidos",
+   resumen:"Presentaciones, infografías y juegos interactivos que se pueden compartir con un enlace.",
+   que:"Plataforma en español para crear contenidos interactivos: presentaciones, infografías, líneas de tiempo y juegos de preguntas.",
+   uso:["Crear un juego interactivo para que los más pequeños identifiquen derecha e izquierda.","Diseñar una infografía con el reglamento de un deporte colectivo.","Armar un recorrido de estaciones con instrucciones animadas."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito incluye 500 créditos de inteligencia artificial al año, plantillas y 2 GB de almacenamiento. Según su página de planes, descargar la creación (PDF, imagen o video) es una función de pago: verifícalo antes de depender de ello.", disp:["Celular","Computadora"], internet:true,
+   url:"https://genially.com"},
+  {id:"scratch", nombre:"Scratch", cat:"contenidos",
+   resumen:"Programación con bloques para crear juegos y animaciones, útil en proyectos sobre deporte y salud.",
+   que:"Lenguaje de programación visual del MIT, gratuito y disponible en español, pensado para aprender a programar creando historias, juegos y animaciones.",
+   uso:["Proyecto de secundaria: un juego interactivo con datos sobre un deporte.","Animación que explique cómo se calcula la frecuencia cardíaca.","Trabajo en equipos para producir un mini juego sobre hábitos saludables."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Proyecto sin fines de lucro del MIT.", disp:["Computadora"], internet:true,
+   url:"https://scratch.mit.edu"},
+  {id:"teams", nombre:"Microsoft Teams", cat:"planificar",
+   resumen:"Aulas virtuales, chats y videollamadas para trabajar con el grupo en línea.",
+   que:"Plataforma de Microsoft que reúne clases por videollamada, chat, tareas y archivos compartidos.",
+   uso:["Compartir materiales y videos de una unidad.","Hacer una reunión en línea con el grupo o con las familias.","Recibir evidencias de actividades realizadas en casa."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"Las funciones completas dependen de la licencia del centro. Microsoft cambia con frecuencia lo que incluye la versión gratuita: confírmalo en su sitio.", disp:["Celular","Computadora"], internet:true,
+   url:"https://www.microsoft.com/microsoft-teams/"},
+  {id:"sheets", nombre:"Hojas de cálculo de Google", cat:"rendimiento",
+   resumen:"Hojas de cálculo en línea para registrar mediciones, comparar resultados y hacer gráficos.",
+   que:"Herramienta de Google para organizar datos en tablas, calcular promedios y crear gráficos que se pueden compartir.",
+   uso:["Registrar y comparar tiempos y distancias en pruebas de velocidad y resistencia.","Graficar la evolución de la condición física a lo largo del año.","Guardar los resultados que se recogen con un formulario."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://sheets.google.com"},
+  {id:"mentimeter", nombre:"Mentimeter", cat:"evaluar",
+   resumen:"Encuestas, nubes de palabras y preguntas en vivo que el grupo responde desde el celular.",
+   que:"Herramienta de presentaciones interactivas en las que los participantes votan o escriben respuestas que aparecen en pantalla en tiempo real.",
+   uso:["Preguntar al grupo cómo se sintió después de la actividad con una nube de palabras.","Hacer una votación rápida para elegir el juego de la clase.","Comprobar qué recuerdan de una explicación antes de practicar."],
+   niveles:["Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito permite presentaciones ilimitadas, de hasta 200 diapositivas cada una. Las cuentas creadas antes del 4 de noviembre de 2026 tienen un límite de 50 participantes al mes; en las cuentas nuevas se restringe el acceso a los resultados después de la sesión.", disp:["Celular","Computadora"], internet:true,
+   url:"https://www.mentimeter.com"},
+  {id:"scholar", nombre:"Google Académico", cat:"investigar",
+   resumen:"Buscador de artículos científicos, tesis y libros, útil para búsquedas guiadas con estudiantes.",
+   que:"Buscador de Google especializado en literatura académica. Permite encontrar estudios y ver quién los ha citado.",
+   uso:["Hacer con estudiantes de secundaria una búsqueda guiada sobre nutrición y salud.","Comparar la información de dos fuentes sobre sedentarismo.","Enseñar a distinguir una fuente científica de una opinión."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Algunos textos completos pueden requerir acceso de pago.", disp:["Celular","Computadora"], internet:true,
+   url:"https://scholar.google.com"},
+  {id:"scielo", nombre:"SciELO", cat:"investigar",
+   resumen:"Biblioteca de revistas científicas de acceso abierto de Iberoamérica, con muchos artículos en español.",
+   que:"Colección en línea de revistas científicas de acceso abierto. Los textos completos se pueden leer y descargar gratis.",
+   uso:["Buscar estudios sobre Educación Física, actividad física y salud en español.","Preparar una clase con evidencia reciente.","Leer con estudiantes de secundaria el resumen de un artículo."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Acceso abierto.", disp:["Celular","Computadora"], internet:true,
+   url:"https://scielo.org"},
+  {id:"dialnet", nombre:"Dialnet", cat:"investigar",
+   resumen:"Portal con artículos, tesis y libros en español, muchos de ellos de acceso gratuito.",
+   que:"Portal de difusión de la producción científica hispana, con acceso gratuito a parte de sus contenidos.",
+   uso:["Buscar investigaciones sobre el uso de tecnologías en Educación Física.","Encontrar tesis y artículos para fundamentar una propuesta de clase.","Descargar guías y revisiones sobre una unidad."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Parte de los textos completos puede requerir otros accesos.", disp:["Celular","Computadora"], internet:true,
+   url:"https://dialnet.unirioja.es"},
+  {id:"pubmed", nombre:"PubMed", cat:"investigar",
+   resumen:"Base de datos de investigaciones sobre salud y ejercicio, en su mayoría en inglés.",
+   que:"Buscador gratuito de estudios biomédicos y de ciencias de la salud. La mayoría de los resúmenes están en inglés.",
+   uso:["Consultar evidencia sobre los efectos del ejercicio en la salud.","Apoyar un proyecto de secundaria con datos de estudios reales.","Buscar con ayuda de un traductor si se prefiere leer en español."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Los resúmenes son gratuitos; algunos textos completos no.", disp:["Computadora"], internet:true,
+   url:"https://pubmed.ncbi.nlm.nih.gov"},
+  {id:"plickers", nombre:"Plickers", cat:"evaluar",
+   resumen:"Preguntas de opción múltiple en las que los estudiantes responden con tarjetas impresas y solo el docente necesita celular.",
+   que:"Herramienta de evaluación formativa: cada estudiante tiene una tarjeta con un código; al levantarla con su respuesta hacia arriba, el docente la escanea con su celular y los resultados aparecen al instante.",
+   uso:["Hacer un repaso rápido de reglas o hábitos saludables al inicio o al final de la clase.","Evaluar sin que los estudiantes necesiten celular ni internet.","Revisar qué ideas se entendieron mal antes de pasar a la práctica."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"Es gratis para docentes y hay planes de pago con más funciones. Los estudiantes no necesitan dispositivo: el docente escanea con su celular o tableta las tarjetas impresas. Las tarjetas se imprimen gratis.", disp:["Celular"], internet:true,
+   url:"https://www.plickers.com"},
+  {id:"quizizz", nombre:"Wayground (antes Quizizz)", cat:"evaluar",
+   resumen:"Cuestionarios en formato de juego que cada estudiante resuelve a su ritmo desde el celular o la computadora.",
+   que:"Plataforma de preguntas y actividades interactivas que antes se llamaba Quizizz. En 2025 cambió de nombre a Wayground; los enlaces de quizizz.com redirigen al sitio nuevo y las cuentas siguen funcionando.",
+   uso:["Hacer una evaluación diagnóstica antes de empezar una unidad.","Mandar un cuestionario de repaso como tarea.","Evaluar de forma lúdica conceptos de juegos predeportivos."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan básico es gratuito y limita la cantidad de actividades guardadas y algunos tipos de pregunta.", disp:["Celular","Computadora"], internet:true,
+   url:"https://wayground.com"},
+  {id:"strava", nombre:"Strava", cat:"estilo",
+   resumen:"Aplicación para registrar caminatas, carreras y otras actividades, y compartirlas con un grupo.",
+   que:"Red social deportiva con versión gratuita y versión de pago. Registra recorridos con el GPS del celular y permite crear grupos y retos.",
+   uso:["Proponer un reto de caminata o carrera entre el grupo de secundaria.","Mostrar cómo se mide la distancia y el ritmo de una actividad.","Motivar un estilo de vida activo fuera del horario de clase."],
+   niveles:["Secundario"], costo:"Gratis con límites", costoNota:"La versión gratuita incluye lo básico. Strava permite cuentas desde los 13 años; en las cuentas de menores de 16 no se pueden subir datos de frecuencia cardiaca, y las de menores de 18 tienen otra configuración de privacidad por defecto.", disp:["Celular"], internet:true,
+  nota:"Muchos estudiantes del primer ciclo de Secundaria tienen 12 o 13 años y pueden no cumplir la edad mínima. Antes de pedir que abran cuentas, revisa la edad de tu grupo, la configuración de privacidad y conviene contar con la autorización de las familias.", alt:"Para dar seguimiento a la actividad semanal sin cuentas de estudiantes: un registro en Hojas de cálculo de Google o Google Forms donde cada uno anote minutos y tipo de actividad, o usar Strava solo desde el celular del docente para mostrar cómo se mide una ruta.",
+   url:"https://www.strava.com"},
+  {id:"relive", nombre:"Relive", cat:"estilo",
+   resumen:"Convierte una caminata, carrera o recorrido en un video 3D que se puede compartir.",
+   que:"Aplicación que toma los datos de una actividad, registrada con el propio celular o con apps como Strava, Garmin o Apple Health, y crea un video con el mapa en 3D. Está disponible en español.",
+   uso:["Hacer un video de una caminata o recorrido escolar y compartirlo con las familias.","Motivar a los estudiantes a registrar su actividad física.","Mostrar un recorrido de orientación en el terreno."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"La versión gratuita permite videos con hasta 10 fotos o clips. Relive Plus, de pago, agrega más fotos, música, calidad HD y ediciones ilimitadas.", disp:["Celular"], internet:true,
+   url:"https://www.relive.cc"},
+  {id:"muscular3d", nombre:"Muscular System 3D (anatomía)", cat:"cuerpo",
+   resumen:"Modelo 3D de los músculos del cuerpo humano que se puede girar y ampliar, con la descripción de cada uno.",
+   que:"Aplicación gratuita con modelos 3D de los músculos, desde cualquier ángulo, e información de su función, origen, inserción y acción. Su ficha en la App Store la muestra para iPhone, iPad y Mac con chip M1 o posterior.",
+   uso:["Mostrar con un proyector qué músculos trabajan en un ejercicio.","Relacionar un movimiento con los músculos que intervienen.","Preparar una explicación sobre el cuerpo y el calentamiento."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"La ficha oficial solo indica dispositivos de Apple (iPhone, iPad y Mac con chip M1 o posterior).", disp:["Celular"], internet:true,
+  nota:"Si tu celular es Android, no podrás instalarla: su ficha oficial solo menciona dispositivos de Apple. Puedes mostrarla a todo el grupo desde un iPhone o iPad conectado al proyector, si alguien en el centro tiene uno.", alt:"Z-Anatomy es un atlas 3D gratuito y de código abierto que funciona en el navegador y también tiene versión para Android; confirma en su página que muestre los músculos que necesitas. Otra opción que no requiere instalar nada: proyectar imágenes de los músculos en una presentación de Google.",
+   url:"https://apps.apple.com/us/app/id945544405"},
+  {id:"anatomia3d", nombre:"3D Anatomy Learning", cat:"cuerpo",
+   resumen:"Huesos, músculos y órganos en 3D, con la opción de quitar capas de músculos para ver lo que hay debajo. En español.",
+   que:"Aplicación gratuita de anatomía en 3D con esqueleto, ligamentos y músculos, pruebas para ubicar estructuras en el modelo y soporte en español.",
+   uso:["Mostrar a secundaria el esqueleto y los grandes grupos musculares.","Hacer una prueba de ubicación de huesos y músculos en el modelo.","Explicar las lesiones más comunes en el deporte."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Con publicidad y sin compras dentro de la aplicación. Está calificada para mayores de 13 años. Su ficha en la App Store muestra iPhone, iPad y Mac, y no menciona Android.", disp:["Celular"], internet:true,
+  nota:"Igual que la anterior, su ficha oficial solo menciona dispositivos de Apple. Muestra publicidad y está calificada para mayores de 13 años: úsala con la guía del docente.", alt:"Z-Anatomy es un atlas 3D gratuito y de código abierto que funciona en el navegador y también tiene versión para Android; confirma en su página que muestre los músculos que necesitas.",
+   url:"https://apps.apple.com/MX/app/id697065866"},
+  {id:"phet", nombre:"PhET: simulaciones interactivas", cat:"cuerpo",
+   resumen:"Simulaciones gratuitas de la Universidad de Colorado, en español, con temas como ejercicio, calorías y lanzamientos.",
+   que:"Colección de simulaciones interactivas de ciencias. Dos sirven especialmente en Educación Física: “Comida y ejercicio”, que relaciona las calorías consumidas con las quemadas, y “Movimiento de proyectiles”, que permite probar ángulos y velocidades de lanzamiento.",
+   uso:["Explorar con estudiantes de secundaria cómo cambian las calorías al hacer ejercicio.","Probar qué ángulo de lanzamiento llega más lejos y relacionarlo con un deporte.","Usar las guías de actividades que acompañan cada simulación."],
+   niveles:["Secundario"], costo:"Gratis", costoNota:"Se usan desde el navegador, sin instalar nada.", disp:["Computadora"], internet:true,
+  nota:"La simulación “Comida y ejercicio” está hecha con Java adaptado al navegador (CheerpJ): puede tardar en cargar y su página no indica si funciona en celulares o tabletas. Pruébala antes en la computadora del aula.",
+   url:"https://phet.colorado.edu/es/"},
+  {id:"edpuzzle", nombre:"Edpuzzle", cat:"aula",
+   resumen:"Permite tomar un video, por ejemplo de YouTube, y agregarle preguntas para que los estudiantes lo vean antes de la clase.",
+   que:"Herramienta para crear videos interactivos con preguntas de opción múltiple, preguntas abiertas y notas de voz. Se integra con Google Classroom.",
+   uso:["Asignar un video de la técnica de un deporte con preguntas y practicarla luego en clase.","Revisar quién vio el video y en qué preguntas hubo dudas.","Mandar un video de calentamiento con una pregunta final."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito (Basic) permite guardar hasta 20 actividades en la cuenta. El plan Pro para docentes y las licencias para escuelas permiten más.", disp:["Celular","Computadora"], internet:true,
+   url:"https://edpuzzle.com"},
+  {id:"educando", nombre:"Educando (portal del MINERD)", cat:"aula",
+   resumen:"Portal educativo del Ministerio de Educación con recursos multimedia por nivel, asignatura y unidad, para docentes, estudiantes y familias.",
+   que:"Portal oficial del MINERD que reúne materiales educativos digitales organizados por niveles educativos, asignaturas y unidades temáticas.",
+   uso:["Buscar materiales alineados al currículo dominicano para preparar una unidad.","Compartir recursos con las familias.","Encontrar guías y fascículos para trabajar en clase."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Portal público del Ministerio de Educación.", disp:["Celular","Computadora"], internet:true,
+   url:"https://www.educando.edu.do/portal/"},
+  {id:"eduplan", nombre:"EDUPLAN (MINERD)", cat:"planificar",
+   resumen:"Sistema del Ministerio de Educación de apoyo a la planificación docente, con modelos de planificación por grado y área.",
+   que:"Plataforma del MINERD, en el portal Educando, que orienta la planificación de las clases y ofrece planificaciones de referencia que cada docente puede adaptar a su contexto.",
+   uso:["Consultar un modelo de planificación antes de armar una unidad de Educación Física.","Adaptar la planificación al contexto de tu centro y de tus estudiantes.","Comprobar que lo que planificas corresponde al diseño curricular vigente, porque algunas planificaciones prediseñadas son de versiones anteriores del currículo."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Plataforma pública del Ministerio de Educación.", disp:["Celular","Computadora"], internet:true,
+  nota:"La noticia oficial del MINERD que describe EDUPLAN es de 2020 y no se pudo confirmar su estado actual en noviembre de 2026. Antes de basar una planificación en un modelo, confirma que el acceso siga activo y que el modelo corresponda al currículo vigente.",
+   url:"https://eduplan.educando.edu.do"},
+  {id:"justdance", nombre:"Just Dance Now", cat:"estilo",
+   resumen:"Juego de baile en el que el celular funciona como control de movimiento, útil para trabajar ritmo, coordinación y sincronía.",
+   que:"Aplicación de Ubisoft: se abre el juego en una pantalla con internet (computadora, televisor o proyector) y el celular registra los movimientos de quien baila. Tiene acceso gratuito limitado y suscripción de pago.",
+   uso:["Practicar movimientos coordinados y ritmo en grupos pequeños.","Introducir la gimnasia rítmica y la expresión corporal antes de crear una coreografía propia.","Trabajar la sincronía entre varios estudiantes frente a la pantalla."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El acceso gratuito es limitado y las funciones completas requieren suscripción. Revisa las canciones y sus letras antes de usarlas con estudiantes.", disp:["Celular"], internet:true,
+   url:"https://justdancenow.com"},
+  {id:"flipped-ef", nombre:"Flipped classroom en Educación Física (artículo)", cat:"formacion",
+   resumen:"Artículo que explica cómo aplicar el aula invertida y la gamificación en Educación Física de primaria, con sus ventajas y desventajas.",
+   que:"Artículo de Marina Pérez López, publicado en la Revista Digital Docente de Campus Educación (n.º 23, septiembre de 2021, págs. 25 a 30). Propone usar el aula invertida junto con la gamificación en Educación Física y analiza sus ventajas y sus desventajas, como la brecha digital.",
+   uso:["Leerlo antes de planificar una unidad con aula invertida.","Tomar ideas para combinar videos previos a la clase con juegos y práctica.","Comentarlo en una reunión de docentes del área."],
+   niveles:["Primario"], costo:"Gratis", costoNota:"Lectura de acceso abierto.", disp:["Celular","Computadora"], internet:true,
+   url:"https://www.campuseducacion.com/blog/revista-digital-docente/flipped-classroom-en-educacion-fisica/"},
+  {id:"magicschool", nombre:"MagicSchool", cat:"planificar",
+   resumen:"Plataforma de inteligencia artificial para preparar planificaciones, rúbricas, hojas de trabajo y cuestionarios.",
+   que:"Plataforma con más de 80 herramientas para docentes: generador de planes de clase, rúbricas, hojas de trabajo, cuestionarios y mensajes para las familias. Está pensada sobre todo para escuelas de Estados Unidos, así que sus planes no están alineados al currículo dominicano.",
+   uso:["Generar un borrador de planificación o una rúbrica y adaptarlo al diseño curricular dominicano.","Crear una lista de cotejo para evaluar una actividad práctica.","Preparar un cuestionario corto para una unidad."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"Tiene un plan gratuito para docentes, con más de 80 herramientas. El plan Plus cuesta unos US$13 al mes, o US$100 al año con pago anual. Revisa y corrige siempre lo que genera la inteligencia artificial.", disp:["Computadora","Celular"], internet:true,
+  nota:"Está pensada sobre todo para escuelas de Estados Unidos: lo que genera no sigue el currículo dominicano. Adáptalo al diseño curricular del MINERD antes de usarlo.", alt:"EDUPLAN, del MINERD, para modelos de planificación oficiales, o Gemini Notebook con los documentos curriculares del MINERD (diseño curricular y registros de grado) cargados como fuentes.",
+   url:"https://www.magicschool.ai"},
+  {id:"ketzai", nombre:"Ketzai Teacher Lab", cat:"planificar",
+   resumen:"Genera planificaciones por secuencia didáctica, hojas de trabajo y pruebas diagnósticas. Tiene una versión para República Dominicana alineada al currículo del MINERD.",
+   que:"Plataforma de inteligencia artificial para planificación docente: secuencias didácticas, planificación anual y trimestral, clases diarias, pruebas diagnósticas y hojas de trabajo. Nació para Panamá (MEDUCA) y publica una versión para República Dominicana que, según su página, se alinea al currículo del MINERD y usa su formato oficial de secuencia didáctica.",
+   uso:["Probar su secuencia didáctica en formato MINERD con un tema de Educación Física y revisarla contra el diseño curricular.","Generar una hoja de trabajo ilustrada para una actividad de clase.","Comparar su formato con las planificaciones de EDUPLAN."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"La versión para República Dominicana ofrece acceso gratuito con el correo institucional del MINERD y un plan Pro de pago; su página no muestra los precios. En la versión de Panamá, el plan Pro cuesta US$12.99 al mes o US$99.99 al año.", disp:["Computadora","Celular"], internet:true,
+  nota:"Su página no confirma que cubra Educación Física: prueba una planificación real de tu área y compárala con el diseño curricular antes de recomendarla. Si entras por la versión de Panamá, los contenidos siguen el currículo de MEDUCA.", alt:"EDUPLAN, del MINERD, para modelos de planificación oficiales, o Gemini Notebook con los documentos curriculares del MINERD (diseño curricular y registros de grado) cargados como fuentes.",
+   url:"https://www.ketzai.com/do"},
+  {id:"megaprofe", nombre:"Megaprofe", cat:"planificar",
+   resumen:"Herramientas de inteligencia artificial para generar situaciones de aprendizaje, actividades, tests, rúbricas y presentaciones.",
+   que:"Plataforma de origen español que reúne generadores de situaciones de aprendizaje, actividades, tests de evaluación, rúbricas, mapas mentales y presentaciones. Sus planificaciones se alinean a la legislación educativa de España, por lo que deben adaptarse al currículo dominicano.",
+   uso:["Generar un borrador de planificación y una rúbrica para una unidad.","Crear un test corto de evaluación de una unidad.","Preparar una presentación de apoyo para una clase teórica."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"Tiene una versión gratuita con acceso limitado a sus herramientas; los planes de pago se ven en su página de precios. Revisa y adapta siempre lo que genera.", disp:["Computadora","Celular"], internet:true,
+  nota:"Sus planificaciones siguen la ley educativa de España (LOMLOE) y su página no menciona el currículo dominicano. Úsala solo como borrador y adáptalo al diseño curricular del MINERD.", alt:"EDUPLAN, del MINERD, para modelos de planificación oficiales, o Gemini Notebook con los documentos curriculares del MINERD (diseño curricular y registros de grado) cargados como fuentes.",
+   url:"https://megaprofe.es"},
+  {id:"gamma", nombre:"Gamma", cat:"contenidos",
+   resumen:"Crea presentaciones, documentos y páginas web a partir de un texto o una idea, con ayuda de inteligencia artificial.",
+   que:"Herramienta que genera presentaciones y documentos listos para compartir a partir de un tema o de notas que escribes. Funciona en el navegador y los resultados se pueden editar.",
+   uso:["Armar una presentación para explicar las reglas de un deporte.","Convertir tus notas de una unidad en una presentación para proyectar.","Crear un material de apoyo para el aula invertida."],
+   niveles:["Secundario"], costo:"Gratis con límites", costoNota:"Según información publicada en 2026, el plan gratuito incluye 400 créditos de inicio que no se renuevan (alcanzan para unas 10 presentaciones) y deja la marca de Gamma en lo que compartes. Confirma los planes en su página y revisa el contenido que genera antes de usarlo.", disp:["Computadora","Celular"], internet:true,
+   url:"https://gamma.app"},
+  {id:"profeplan", nombre:"ProfePlan AI", cat:"planificar",
+   resumen:"Plataforma de inteligencia artificial para crear planificaciones, instrumentos de evaluación, rúbricas, actividades y diagramas.",
+   que:"Plataforma que ayuda a los docentes a crear planificaciones, instrumentos de evaluación, rúbricas, actividades, diagramas y recursos educativos con inteligencia artificial. Existen otras herramientas con nombres parecidos, como ProfePlanner o PlanProfe: confirma que entras al sitio profeplan.com.",
+   uso:["Generar un borrador de planificación de una unidad de Educación Física y adaptarlo.","Crear una lista de cotejo o una rúbrica para evaluar una actividad práctica.","Preparar actividades y diagramas de apoyo para la clase."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito permite 4 consultas al día y 30 al mes, con descargas básicas en PDF. El plan completo cuesta US$8 por 30 días o US$48 al año.", disp:["Computadora","Celular"], internet:true,
+  nota:"Su página dice “alineados a tu currículo”, pero no menciona la República Dominicana ni el MINERD. Pregunta si ofrece el formato dominicano antes de confiar en él.", alt:"EDUPLAN, del MINERD, para modelos de planificación oficiales, o Gemini Notebook con los documentos curriculares del MINERD (diseño curricular y registros de grado) cargados como fuentes.",
+   url:"https://www.profeplan.com"},
+  {id:"profeplanner", nombre:"ProfePlanner", cat:"planificar",
+   resumen:"Genera planeaciones con inteligencia artificial en el formato de cada país, además de instrumentos y recursos para el aula.",
+   que:"Plataforma de inteligencia artificial para docentes de habla hispana que genera planeaciones adaptadas al formato de cada país. Tiene plan gratuito y planes de pago. Comprueba qué formato ofrece para República Dominicana y si coincide con el currículo vigente.",
+   uso:["Generar un borrador de planificación de una unidad de Educación Física y adaptarlo.","Comparar su formato con el de EDUPLAN.","Preparar actividades y criterios de evaluación para revisarlos antes de usarlos."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito da 10 créditos al mes (una planificación cuesta 3 créditos y cada herramienta 1) y permite descargar en PDF. Los planes de pago se ven en su página de precios.", disp:["Computadora","Celular"], internet:true,
+  nota:"Sus formatos oficiales son de Colombia, Venezuela, México, Perú, Chile, Argentina y Ecuador; su página no menciona la República Dominicana ni el MINERD. Revisa y adapta lo que genera.", alt:"EDUPLAN, del MINERD, para modelos de planificación oficiales, o Gemini Notebook con los documentos curriculares del MINERD (diseño curricular y registros de grado) cargados como fuentes.",
+   url:"https://www.profeplanner.com"},
+  {id:"meet", nombre:"Google Meet", cat:"comunicacion",
+   resumen:"Videollamadas con el grupo o con las familias desde el celular o la computadora, sin instalar nada.",
+   que:"Servicio de videollamadas de Google. Se abre desde el navegador o la aplicación y permite compartir pantalla y hablar con varios participantes a la vez.",
+   uso:["Hacer una reunión con las familias para explicar las actividades del período.","Dar una clase teórica a distancia cuando no se puede asistir.","Coordinar con otros docentes del área."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"Con una cuenta de Google personal, las reuniones de grupo duran hasta 60 minutos y admiten hasta 100 participantes. Las llamadas de dos personas pueden durar más.", disp:["Celular","Computadora"], internet:true,
+   url:"https://meet.google.com"},
+  {id:"zoom", nombre:"Zoom", cat:"comunicacion",
+   resumen:"Videollamadas para clases y reuniones, con salas para trabajar en grupos pequeños.",
+   que:"Plataforma de videollamadas muy usada durante la pandemia. Permite compartir pantalla y dividir a los participantes en salas pequeñas.",
+   uso:["Dar una clase teórica a distancia.","Hacer una reunión de planificación con docentes del área.","Mostrar una demostración de ejercicios en vivo."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El plan gratuito admite hasta 100 participantes y limita cada reunión de grupo a 40 minutos.", disp:["Celular","Computadora"], internet:true,
+   url:"https://zoom.us"},
+  {id:"wearables", nombre:"Relojes y pulseras de actividad", cat:"rendimiento",
+   resumen:"Dispositivos que se llevan en la muñeca y registran pasos, frecuencia cardíaca y tiempo de actividad.",
+   que:"Pulseras y relojes inteligentes que miden pasos, frecuencia cardíaca y tiempo de actividad, y se conectan al celular para ver los datos. Existen de muchas marcas y modelos.",
+   uso:["Medir la frecuencia cardíaca antes y después del ejercicio y registrarla en una hoja de cálculo.","Comparar el esfuerzo en distintas actividades con un solo dispositivo del docente.","Explicar con datos reales el efecto del ejercicio en el cuerpo."],
+   niveles:["Secundario"], costo:"Consultar el costo", costoNota:"El costo depende de la marca y del modelo. Un solo dispositivo del docente puede servir para demostraciones.", disp:["Celular"], internet:false,
+   url:""},
+  {id:"drive", nombre:"Google Drive", cat:"planificar",
+   resumen:"Almacén en la nube para guardar planificaciones, videos y fotos, y compartirlos con un enlace.",
+   que:"Servicio de Google para guardar y compartir archivos y carpetas desde cualquier dispositivo, con permisos para ver o editar.",
+   uso:["Organizar una carpeta por unidad con planificaciones, rúbricas y videos.","Compartir con otros docentes del área una carpeta de recursos.","Recibir fotos y videos de actividades de los estudiantes."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"El espacio gratuito es limitado y se comparte entre los servicios de la cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://drive.google.com"},
+  {id:"docs", nombre:"Documentos de Google", cat:"planificar",
+   resumen:"Procesador de texto en línea para escribir planificaciones y guías, solo o en equipo.",
+   que:"Editor de documentos de Google. Varias personas pueden escribir al mismo tiempo, comentar y ver el historial de cambios.",
+   uso:["Escribir la planificación de la unidad y compartirla para recibir comentarios.","Armar entre varios docentes una guía de juegos.","Hacer una guía de trabajo para los estudiantes."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://docs.google.com"},
+  {id:"slides", nombre:"Presentaciones de Google", cat:"contenidos",
+   resumen:"Presentaciones en línea que se pueden proyectar, compartir y editar en equipo.",
+   que:"Programa de presentaciones de Google con plantillas, imágenes y videos que se puede usar desde el navegador o el celular.",
+   uso:["Preparar una presentación sobre las reglas de un deporte.","Pedir a los equipos que presenten un plan de juego.","Compartir las diapositivas con el grupo después de la clase."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://slides.google.com"},
+  {id:"sites", nombre:"Google Sites", cat:"contenidos",
+   resumen:"Sitios web sencillos para reunir materiales de una unidad o el portafolio de un grupo, sin programar.",
+   que:"Herramienta de Google para crear páginas web con texto, imágenes, videos y documentos incrustados, sin saber programar.",
+   uso:["Crear el sitio de la asignatura con las unidades y los videos.","Armar el portafolio de evidencias de un grupo.","Publicar un calendario de actividades para las familias."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Computadora"], internet:true,
+   url:"https://sites.google.com"},
+  {id:"calendar", nombre:"Google Calendar", cat:"planificar",
+   resumen:"Calendario en línea para programar clases, torneos y recordatorios, y compartirlo con el grupo.",
+   que:"Calendario de Google que permite crear eventos con recordatorios y compartirlos con otras personas.",
+   uso:["Programar el cronograma de una unidad o de un torneo escolar.","Compartir con los estudiantes las fechas de evaluación.","Enviar recordatorios de actividades a las familias."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://calendar.google.com"},
+  {id:"keep", nombre:"Google Keep", cat:"planificar",
+   resumen:"Notas rápidas, listas y fotos para anotar observaciones durante la clase.",
+   que:"Aplicación de Google para guardar notas, listas de tareas, fotos y recordatorios, que se sincronizan entre el celular y la computadora.",
+   uso:["Anotar observaciones de los estudiantes durante una actividad.","Hacer una lista de cotejo rápida de materiales.","Guardar una foto de la pizarra o de un circuito."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Con una cuenta de Google.", disp:["Celular","Computadora"], internet:true,
+   url:"https://keep.google.com"},
+  {id:"earth", nombre:"Google Maps y Google Earth", cat:"contenidos",
+   resumen:"Mapas y vista satelital para trabajar orientación, recorridos y medición de distancias.",
+   que:"Servicios de mapas de Google. Maps permite ver rutas y medir distancias, y Earth muestra el terreno en vista satelital y en 3D.",
+   uso:["Diseñar y medir un recorrido de caminata o carrera alrededor del centro.","Practicar la orientación con mapas del entorno.","Calcular la distancia de una pista o un circuito."],
+   niveles:["Primario","Secundario"], costo:"Gratis", costoNota:"Se usan desde el navegador o el celular.", disp:["Celular","Computadora"], internet:true,
+   url:"https://earth.google.com/web/"},
+  {id:"gemini", nombre:"Gemini y Gemini Notebook (antes NotebookLM)", cat:"planificar",
+   resumen:"Asistentes de inteligencia artificial de Google para preparar materiales y resumir documentos.",
+   que:"Gemini es el asistente de inteligencia artificial de Google. Gemini Notebook, que se llamaba NotebookLM hasta julio de 2026, permite subir documentos y hacer preguntas sobre ellos. Las instituciones con Google Workspace for Education pueden habilitarlos para docentes y estudiantes.",
+   uso:["Pedir ideas de actividades y revisarlas antes de usarlas.","Subir una guía o un artículo y pedir un resumen o preguntas de repaso.","Preparar un borrador de rúbrica y adaptarlo."],
+   niveles:["Primario","Secundario"], costo:"Gratis con límites", costoNota:"Con una cuenta personal gratuita, Gemini Notebook permite hasta 100 cuadernos y 50 fuentes por cuaderno; Google puede cambiar esos límites. El acceso para instituciones depende de Google Workspace for Education. Revisa y corrige siempre lo que genera la inteligencia artificial.", disp:["Celular","Computadora"], internet:true,
+  nota:"No sigue ningún currículo por defecto. Para acercarlo al dominicano, sube como fuentes los documentos del MINERD (diseño curricular y registros de grado) y pide que prepare las actividades solo a partir de ellos; revisa siempre el resultado.", alt:"EDUPLAN, del MINERD, para modelos de planificación oficiales.",
+   url:"https://gemini.google.com"},
+  {id:"pdi", nombre:"Pizarra digital interactiva (PDI)", cat:"contenidos",
+   resumen:"Pizarra o pantalla táctil conectada a una computadora para proyectar contenidos y escribir sobre ellos.",
+   que:"Equipo que combina una pantalla o proyección con una superficie táctil. Se usa con la computadora del centro y con el programa que venga con el equipo.",
+   uso:["Mostrar un video de una técnica y dibujar encima las posiciones.","Armar jugadas o formaciones y moverlas con el dedo.","Hacer con el grupo un ejercicio interactivo de repaso de reglas."],
+   niveles:["Primario","Secundario"], costo:"Consultar el costo", costoNota:"Depende del equipo y del programa que use el centro. Si el centro no tiene PDI, un proyector con computadora cumple una función parecida.", disp:["Computadora"], internet:false,
+   url:""},
+  {id:"lectorqr",
+   nombre:"Cámara del celular y Google Lens (lector de QR)",
+   cat:"orientacion",
+   resumen:"El lector de códigos QR que ya trae el celular: cada equipo lee los controles de una carrera de orientación sin instalar nada.",
+   que:"En iPhone y iPad, la app Cámara y el escáner de códigos del Centro de control leen los QR: se apunta al código y se toca el aviso que aparece. En Android, la cámara de muchos teléfonos los lee directamente; si la tuya no lo hace, Google Lens, que suele venir instalada, los lee al apuntar la cámara al código.",
+   uso:["Poner un código QR en cada puesto de control y pedir a cada equipo que lo lea con su celular para ver la pista o la pregunta.", "Hacer un ensayo en el aula, con los códigos pegados en las paredes, antes de salir al patio o al parque.", "Comprobar de antemano que los códigos se leen bien con la luz y la distancia reales del lugar."],
+   niveles:["Primario", "Secundario"],
+   costo:"Gratis",
+   costoNota:"Viene incluida en el teléfono: no hay que descargar ni pagar nada.",
+   disp:["Celular"],
+   internet:false,
+   nota:"Un código que solo contiene texto se lee sin abrir ninguna página, pero uno que lleva un enlace necesita internet para abrirlo. Prueba tu celular y los de los estudiantes, con y sin conexión, antes de la actividad. Cada modelo de Android es distinto: si la cámara no lee el código, usa Google Lens.",
+   alt:"Si no todos los equipos tienen celular, un grupo puede leer los códigos con el celular del docente, o puedes usar tarjetas con la pista escrita en lugar del código.",
+   url:"https://support.apple.com/102680"},
+  {id:"barkoder",
+   nombre:"Barkoder (Barcode Scanner by barKoder)",
+   cat:"orientacion",
+   resumen:"Lector gratuito de códigos QR y de barras para iPhone y iPad, que también exporta lo que lee.",
+   que:"Aplicación gratuita de la empresa barKoder que lee códigos QR, Data Matrix, PDF417, Code 128, EAN y UPC, desde la cámara o desde una imagen, y permite exportar los resultados a un archivo .csv. Su descripción oficial la presenta como una demostración gratuita de su programa de escaneo. Está en inglés.",
+   uso:["Leer los códigos QR de los puestos de control y exportar la lista de lo leído a un archivo .csv para revisar el recorrido de cada equipo.", "Mostrar a los estudiantes de secundaria la diferencia entre un código QR y un código de barras.", "Leer los códigos desde una imagen guardada en el celular."],
+   niveles:["Secundario"],
+   costo:"Gratis",
+   costoNota:"Sin anuncios y sin compras dentro de la aplicación, según su ficha en la App Store.",
+   disp:["Celular"],
+   internet:true,
+   nota:"Su ficha en la App Store muestra iPhone, iPad y Mac, y solo está en inglés. En Android, la demostración de barKoder se distribuye como código en GitHub y no pude confirmar que esté en Google Play: usa la cámara o Google Lens. La aplicación declara que recoge ubicación aproximada, un identificador del dispositivo y datos de diagnóstico, no vinculados a la identidad del usuario: antes de pedir a los estudiantes que la instalen, revisa esa política.",
+   alt:"La cámara del celular o Google Lens, que no requieren instalar nada.",
+   url:"https://apps.apple.com/us/app/barkoder-scanner/id6443715409"},
+  {id:"iorienteering",
+   nombre:"iOrienteering (cronometraje con códigos QR)",
+   cat:"orientacion",
+   resumen:"Aplicación para cronometrar carreras de orientación: se leen códigos QR en la salida, en cada control y en la meta.",
+   que:"Aplicación gratuita para cronometrar y puntuar eventos de orientación. Usa códigos QR para cargar el recorrido y para registrar la salida, la meta y cada control, y el GPS en los recorridos que lo usan. Admite recorridos lineales y por puntuación, públicos o privados. Según Scottish Orienteering, funciona en iPhone y en Android. Está en inglés.",
+   uso:["Organizar una carrera de orientación por el patio del centro o un parque cercano, con un código QR por control.", "Obtener los tiempos de cada equipo sin cronometrarlos a mano.", "Dejar un recorrido permanente, con los códigos pegados, para que distintos grupos lo hagan en varias clases."],
+   niveles:["Secundario"],
+   costo:"Gratis",
+   costoNota:"La descarga es gratuita; la ficha de la App Store no indica compras dentro de la aplicación.",
+   disp:["Celular"],
+   internet:true,
+   nota:"La ficha de la App Store solo muestra el inglés y pide iOS 26 o posterior en iPhone y iPad, por lo que puede no instalarse en celulares más antiguos. Declara que recoge el correo electrónico y un identificador de usuario, y que puede usar la ubicación aunque la aplicación no esté abierta. Úsala con el celular del docente o de otro adulto; antes de pedir a los estudiantes que la instalen, revisa su política de privacidad y la edad de tu grupo.",
+   alt:"Un cronómetro y una hoja de registro donde cada equipo anote el número de cada control, o los códigos con preguntas del QR Treasure Hunt Generator.",
+   url:"https://apps.apple.com/ie/app/iorienteering/id662759860"},
+  {id:"qrmonkey",
+   nombre:"QRCode Monkey (generador de códigos QR)",
+   cat:"orientacion",
+   resumen:"Generador en línea de códigos QR para imprimir, con colores y logotipo, que se descargan en alta resolución.",
+   que:"Sitio web gratuito para crear códigos QR estáticos con colores, formas y logotipo propios. Los códigos se descargan en PNG, SVG, PDF o EPS, en alta resolución para imprimir.",
+   uso:["Crear un código por control con un texto corto, como «Control 3», o con un enlace a una pista hecha en Canva o Genially.", "Imprimir los códigos, plastificarlos y pegarlos en cada puesto de control.", "Pedir a estudiantes de secundaria que diseñen los códigos de su propio recorrido."],
+   niveles:["Primario", "Secundario"],
+   costo:"Gratis",
+   costoNota:"Según reseñas de 2026 (Jotform y SUNY EmTech), los códigos estáticos son gratuitos e ilimitados; los códigos dinámicos, que se pueden cambiar después de imprimirlos, requieren una herramienta de pago aparte.",
+   disp:["Computadora"],
+   internet:true,
+   nota:"No pude abrir la página oficial para confirmar si pide cuenta ni cuál es su aviso de privacidad: la información de esta ficha viene de esas reseñas. Para los controles usa códigos estáticos, que una vez impresos no dependen del sitio, y no escribas datos personales dentro del código.",
+   alt:"El QR Treasure Hunt Generator de ClassTools, que crea un código por cada pregunta.",
+   url:"https://www.qrcode-monkey.com"},
+  {id:"classtools-qr",
+   nombre:"QR Treasure Hunt Generator (ClassTools)",
+   cat:"orientacion",
+   resumen:"Convierte una lista de preguntas en códigos QR para esconder por el centro, ideal para una carrera de orientación con una prueba en cada control.",
+   que:"Herramienta de ClassTools para docentes: se escribe una lista de preguntas con sus respuestas y el programa crea un código QR para cada una. Los códigos se colocan por el aula o el centro; los equipos los buscan, los leen con su celular y responden las preguntas para ganar puntos.",
+   uso:["Poner un código en cada control de la carrera de orientación, con una pregunta sobre reglas, hábitos saludables o el mapa.", "Hacer una búsqueda del tesoro por equipos en el patio, con puntos por cada respuesta correcta.", "Anotar dónde se colocó cada código para retirarlos al terminar la actividad."],
+   niveles:["Primario", "Secundario"],
+   costo:"Gratis con límites",
+   costoNota:"Según Tech & Learning, ClassTools es gratis en gran parte y muestra anuncios; su membresía premium, que quita los anuncios y agrega funciones, cuesta desde US$9.99 por seis meses. Esa fuente incluye este generador entre las herramientas para docentes; confirma en el sitio que no pida pago ni cuenta.",
+   disp:["Computadora"],
+   internet:true,
+   nota:"Una descripción de la herramienta indica que los códigos se leen sin internet porque contienen el texto de la pregunta, pero es una descripción antigua: prueba los códigos con los celulares antes de la actividad. Cada equipo necesita al menos un celular con lector de QR.",
+   alt:"QRCode Monkey, para hacer códigos con texto corto o con enlaces y diseñarlos a tu gusto.",
+   url:"https://www.classtools.net/QR/"},
+  {id:"qr-ef-articulo",
+   nombre:"Los códigos QR en Educación Física: carrera de orientación (artículo)",
+   cat:"orientacion",
+   resumen:"Artículo que estudia el uso de códigos QR en una carrera de orientación en Educación Física: los estudiantes lo encontraron motivador.",
+   que:"Artículo de Juan Carlos Escaravajal-Rodríguez (Universidad de Murcia), publicado en Pensar en Movimiento: Revista de Ciencias del Ejercicio y la Salud, vol. 16, n.º 1 (2018), e30141. Con 22 estudiantes de 18 a 23 años, la mayoría ya conocía los códigos QR, encontró motivador este tipo de aprendizaje y consideró más atractiva la evaluación con QR que un examen escrito. El autor concluye que los códigos QR son una herramienta educativa prometedora para el área.",
+   uso:["Leerlo antes de planificar una carrera de orientación con códigos QR.", "Tomar ideas para combinar la orientación con la evaluación mediante QR.", "Comentarlo con otros docentes del área en una reunión del distrito."],
+   niveles:["Secundario"],
+   costo:"Gratis",
+   costoNota:"Lectura de acceso abierto en la revista.",
+   disp:["Celular", "Computadora"],
+   internet:true,
+   nota:"La página del artículo no nombra aplicaciones concretas: sirve como respaldo de la idea y de la experiencia, no como guía de herramientas.",
+   url:"https://revistas.ucr.ac.cr/index.php/rpem/article/view/16350"}
+];
+
+var estado = {cat:"", q:""};
+var $ = function(id){return document.getElementById(id)};
+var catById = {}; CATS.forEach(function(c){catById[c.id]=c});
+
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+
+function filtrar(ignorarCat){
+  var nivel=$("fNivel").value, costo=$("fCosto").value, disp=$("fDisp").value, sinNet=$("fSinNet").checked, q=norm(estado.q);
+  return FICHAS.filter(function(f){
+    if(!ignorarCat && estado.cat && f.cat!==estado.cat) return false;
+    if(nivel && f.niveles.indexOf(nivel)<0) return false;
+    if(costo && f.costo!==costo) return false;
+    if(disp && f.disp.indexOf(disp)<0) return false;
+    if(sinNet && f.internet) return false;
+    if(q && norm(f.nombre+" "+f.resumen+" "+f.que+" "+f.uso.join(" ")+" "+catById[f.cat].nombre).indexOf(q)<0) return false;
+    return true;
+  });
+}
+
+function el(tag, attrs, children){
+  var e=document.createElement(tag);
+  if(attrs) Object.keys(attrs).forEach(function(k){
+    if(k==="text") e.textContent=attrs[k];
+    else if(k==="class") e.className=attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  });
+  (children||[]).forEach(function(c){ if(c) e.appendChild(c); });
+  return e;
+}
+
+function renderCats(){
+  var ul=$("listaCats"); ul.innerHTML="";
+  var base=filtrar(true);
+  function boton(id,nombre,n,color){
+    var b=el("button",{class:"cat",type:"button","aria-pressed":String(estado.cat===id)},[
+      el("span",{class:"nombre",text:nombre}), el("span",{class:"n",text:String(n)})]);
+    if(color) b.style.setProperty("--cc",color);
+    b.addEventListener("click",function(){estado.cat=id; render(); $("tituloRes").scrollIntoView({block:"start"});});
+    return el("li",null,[b]);
+  }
+  ul.appendChild(boton("","Todas",base.length,"var(--ink)"));
+  CATS.forEach(function(c){
+    var n=base.filter(function(f){return f.cat===c.id}).length;
+    ul.appendChild(boton(c.id,c.nombre,n,c.color));
+  });
+}
+
+function fila(f,nivelH){
+  var cat=catById[f.cat];
+  var li=el("li",{class:"ficha"});
+  li.style.setProperty("--cc",cat.color);
+  var chips=el("div",{class:"chips"},[
+    el("span",{class:"chip",text:cat.nombre}),
+    el("span",{class:"chip",text:f.costo}),
+    el("span",{class:"chip",text:f.disp.join(" y ")}),
+    el("span",{class:"chip",text:f.internet?"Necesita internet":"Funciona sin internet"}),
+    f.nota?el("span",{class:"chip aviso-chip",text:"Con nota importante"}):null
+  ]);
+  var cab=el("div",{class:"fila1"},[el(nivelH||"h3",{text:f.nombre,class:"nom"})]);
+  var btn=el("button",{class:"ficha-btn",type:"button","aria-expanded":"false","aria-controls":"d-"+f.id},[
+    cab, el("p",{class:"resumen",text:f.resumen}), chips, el("span",{class:"mas",text:"Ver ficha completa"})
+  ]);
+  var det=el("div",{class:"detalle",id:"d-"+f.id});
+  det.appendChild(el("h4",{text:"Qué es"})); det.appendChild(el("p",{text:f.que}));
+  det.appendChild(el("h4",{text:"Ideas para usarla en Educación Física"}));
+  var ul=el("ul"); f.uso.forEach(function(u){ul.appendChild(el("li",{text:u}))}); det.appendChild(ul);
+  det.appendChild(el("h4",{text:"Datos prácticos"}));
+  det.appendChild(el("dl",null,[
+    el("dt",{text:"Nivel"}),el("dd",{text:f.niveles.join(" y ")}),
+    el("dt",{text:"Costo"}),el("dd",{text:f.costo+". "+f.costoNota}),
+    el("dt",{text:"Dispositivo"}),el("dd",{text:f.disp.join(" y ")}),
+    el("dt",{text:"Internet"}),el("dd",{text:f.internet?"Necesita conexión para usarla.":"Se puede usar sin conexión una vez instalada."})
+  ]));
+  if(f.nota||f.alt){
+    var nb=el("div",{class:"nota-ficha"});
+    if(f.nota){nb.appendChild(el("h4",{text:"Antes de usarla"})); nb.appendChild(el("p",{text:f.nota}));}
+    if(f.alt){nb.appendChild(el("h4",{text:"Alternativa"})); nb.appendChild(el("p",{text:f.alt}));}
+    det.appendChild(nb);
+  }
+  if(f.url){
+    var a=el("a",{class:"ir",href:f.url,target:"_blank",rel:"noopener noreferrer",text:"Abrir "+f.nombre+" en el sitio oficial"});
+    det.appendChild(a);
+  }
+  btn.addEventListener("click",function(){
+    var abierta=li.classList.toggle("abierta");
+    btn.setAttribute("aria-expanded",String(abierta));
+    btn.querySelector(".mas").textContent=abierta?"Ocultar ficha":"Ver ficha completa";
+  });
+  li.appendChild(btn); li.appendChild(det);
+  return li;
+}
+
+function render(){
+  renderCats();
+  var res=filtrar(false), ul=$("lista"), msg=$("mensaje");
+  ul.innerHTML=""; msg.innerHTML="";
+  var titulo=estado.cat?catById[estado.cat].nombre:"Todas las herramientas";
+  $("tituloRes").textContent=titulo;
+  if(estado.cat){
+    res.forEach(function(f){ul.appendChild(fila(f))});
+  } else {
+    CATS.forEach(function(c){
+      var del=res.filter(function(f){return f.cat===c.id});
+      if(!del.length) return;
+      var t=el("li",{class:"grupo-tit",role:"presentation"},[
+        el("h3",{},[document.createTextNode(c.nombre),el("span",{class:"grupo-n",text:del.length+(del.length===1?" herramienta":" herramientas")})]),
+        el("p",{text:c.desc})
+      ]);
+      t.style.setProperty("--cc",c.color);
+      ul.appendChild(t);
+      del.forEach(function(f){ul.appendChild(fila(f,"h4"))});
+    });
+  }
+  $("contador").textContent=res.length+(res.length===1?" herramienta":" herramientas");
+  if(!res.length){
+    var enCat=estado.cat?FICHAS.filter(function(f){return f.cat===estado.cat}).length:1;
+    var box=el("div",{class:"vacio"});
+    if(estado.cat && enCat===0 && !estado.q && !$("fNivel").value && !$("fCosto").value && !$("fDisp").value && !$("fSinNet").checked){
+      box.appendChild(el("p",{text:"Aún no hay herramientas en “"+catById[estado.cat].nombre+"”."}));
+      box.appendChild(el("p",{text:"Esta categoría se completará con las necesidades que expresen los docentes en el cuestionario de la investigación."}));
+    } else {
+      box.appendChild(el("p",{text:"No hay herramientas con esos filtros. Quita alguno para ver más resultados."}));
+    }
+    var b=el("button",{class:"btn sec",type:"button",text:"Ver todas las herramientas"});
+    b.addEventListener("click",limpiarTodo); box.appendChild(b); msg.appendChild(box);
+  }
+}
+
+function limpiarTodo(){
+  estado.cat=""; estado.q=""; $("q").value="";
+  ["fNivel","fCosto","fDisp"].forEach(function(i){$(i).value=""});
+  $("fSinNet").checked=false; render();
+}
+
+$("formBusqueda").addEventListener("submit",function(e){e.preventDefault(); estado.q=$("q").value; render(); $("tituloRes").scrollIntoView({block:"start"});});
+$("q").addEventListener("input",function(){estado.q=$("q").value; render();});
+["fNivel","fCosto","fDisp","fSinNet"].forEach(function(i){$(i).addEventListener("change",render)});
+$("limpiar").addEventListener("click",limpiarTodo);
+if(window.matchMedia("(max-width:860px)").matches){$("detallesFiltros").removeAttribute("open")}
+render();
+
+var MAPA = [
+ {n:"Primaria",c:"1.er ciclo (1.º a 3.º)",k:"C1",d:"Observa los objetos o fenómenos que ocurren (aquí, los movimientos del cuerpo)",ce:"Maneja la noción de su esquema corporal y de las relaciones espaciales y temporales (3.º)",cont:"Esquema corporal; ubicación espacio-temporal-objetal",h:"YouTube",f:"youtube",u:"Visualización de movimientos corporales básicos",aj:"Ajustada: antes decía YouTube Kids. Elige y revisa los videos antes."},
+ {n:"Primaria",c:"1.er ciclo (1.º a 3.º)",k:"C1",d:"Explora, describe y se interroga sobre lo que observa",ce:"Domina posturas corporales e identifica su lateralidad en situaciones de juego simples (1.º)",cont:"Lateralidad; movimientos simétricos y asimétricos",h:"Genially",f:"genially",u:"Juegos interactivos para identificar derecha e izquierda"},
+ {n:"Primaria",c:"1.er ciclo (1.º a 3.º)",k:"C2",d:"Comparte ideas científicas y tecnológicas con el lenguaje apropiado (aquí, mediante fotos de la actividad)",ce:"Domina posturas corporales en la resolución de situaciones de juego simples (1.º)",cont:"Coordinación motriz: visomotora, gruesa y fina",h:"Padlet",f:"padlet",u:"Registro de evidencias fotográficas de actividades"},
+ {n:"Primaria",c:"1.er ciclo (1.º a 3.º)",k:"C2",d:"Comparte ideas científicas y tecnológicas con el lenguaje apropiado",ce:"Resuelve en forma creativa situaciones de juego simples y complejas (2.º)",cont:"Juegos motores, tradicionales y populares; normas de juego",h:"Canva",f:"canva",u:"Elaboración de afiches digitales sobre reglas de juego"},
+ {n:"Primaria",c:"1.er ciclo (1.º a 3.º)",k:"C2",d:"Comprende algunas ideas y principios científicos y tecnológicos",ce:"Cuida su cuerpo y practica hábitos de higiene antes, durante y después de la actividad (1.º)",cont:"Normas de higiene y salud; hábitos saludables",h:"Kahoot!",f:"kahoot",u:"Cuestionarios sobre higiene y actividad física",tam:"Competencia Ambiental y de la Salud: valora y cuida su cuerpo; practica hábitos de vida saludables"},
+ {n:"Primaria",c:"2.º ciclo (4.º a 6.º)",k:"C1",d:"Establece relaciones entre un fenómeno y otro (aquí, la actividad física y los cambios del cuerpo)",ce:"Interpreta los cambios físicos que experimenta su cuerpo con apoyo de conocimientos científicos cotidianos (4.º)",cont:"Capacidades físicas coordinativas y condicionales",h:"Hojas de cálculo de Google",f:"sheets",u:"Registro de la actividad física diaria",aj:"Ajustada: antes decía Google Fit, que se está cerrando."},
+ {n:"Primaria",c:"2.º ciclo (4.º a 6.º)",k:"C1",d:"Establece relaciones entre fenómenos y elabora posibles explicaciones",ce:"Aplica habilidades motrices y capacidades físicas en actividades progresivas, apoyadas en herramientas tecnológicas de la vida cotidiana (6.º)",cont:"Capacidades condicionales (velocidad de reacción, resistencia aeróbica); carreras continuas a ritmo moderado",h:"Hojas de cálculo de Google",f:"sheets",u:"Registro y comparación de tiempos y distancias"},
+ {n:"Primaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Comprende algunas ideas y principios (aquí, reglas y técnicas básicas)",ce:"Usa sus capacidades físicas en situaciones de la vida cotidiana y en juegos adaptados que promueven el pensamiento táctico (5.º)",cont:"Juegos predeportivos y juegos adaptados",h:"Wayground (antes Quizizz)",f:"quizizz",u:"Evaluaciones diagnósticas y formativas"},
+ {n:"Primaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Comparte ideas con el lenguaje apropiado, apoyado en recursos tecnológicos",ce:"Identifica sus gestos y movimientos para comunicar sentimientos y emociones (5.º, competencia Comunicativa)",cont:"Gimnasia general y composiciones gimnásticas; ritmo y expresión corporal",h:"Canva",f:"canva",u:"Creación de presentaciones y carteles digitales"},
+ {n:"Primaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Comparte ideas científicas y tecnológicas con el lenguaje apropiado",ce:"Establece relaciones armoniosas en su grupo de juego y respeta la diversidad (6.º, competencia Ética y Ciudadana)",cont:"Juegos tradicionales y populares; derecho a jugar y a hacer actividad física",h:"Padlet",f:"padlet",u:"Intercambio de experiencias y reflexiones",tam:"Competencia Ambiental y de la Salud: practica hábitos de recreación y uso del tiempo libre"},
+ {n:"Secundaria",c:"1.er ciclo (1.º a 3.º)",k:"C1",d:"Observa y establece relaciones entre un fenómeno y otro (aquí, la actividad semanal y la condición física)",ce:"Realiza actividades físicas con eficiencia y eficacia a partir del mejoramiento de sus capacidades físicas (1.º a 3.º)",cont:"Capacidades físicas y mejora de la condición física",h:"Strava o Relive",f:"strava",u:"Seguimiento de la actividad física semanal",ex:"Strava exige 13 años como mínimo y limita datos de frecuencia cardiaca en menores de 16: si no tienes autorización, usa una hoja de cálculo.",aj:"Ajustada: antes decía Google Fit, que se está cerrando."},
+ {n:"Secundaria",c:"1.er ciclo (1.º a 3.º)",k:"C1",d:"Explora, describe y establece relaciones; analiza y evalúa los resultados obtenidos",ce:"Identifica factores y situaciones de riesgo para su salud y la de los demás; controla la hidratación y la frecuencia cardiaca (2.º)",cont:"Capacidades físicas; control de la hidratación y de la frecuencia cardiaca durante la actividad física",h:"Hojas de cálculo de Google",f:"sheets",u:"Registro y análisis del pulso antes y después del ejercicio, medido a mano",tam:"Competencia Ambiental y de la Salud: valora y cuida su cuerpo",aj:"Ajustada: la herramienta original (Cardiograph) no se pudo verificar."},
+ {n:"Secundaria",c:"1.er ciclo (1.º a 3.º)",k:"C1",d:"Explora y describe el fenómeno y elabora posibles explicaciones",ce:"Descubre mediante análisis las características de implementos deportivos específicos (2.º)",cont:"Fundamentos técnicos del baloncesto (1.º), el béisbol y el atletismo (2.º), el voleibol y el fútbol (3.º)",h:"Kinovea",f:"kinovea",u:"Análisis de la técnica en cámara lenta",ex:"Según la naturaleza del área, el estudiante reconoce principios fisiológicos y biomecánicos en su propia ejecución.",aj:"Ajustada: Coach's Eye fue descontinuada en 2022."},
+ {n:"Secundaria",c:"1.er ciclo (1.º a 3.º)",k:"C2",d:"Ensaya, produce y comparte ideas científicas y tecnológicas con el lenguaje apropiado",ce:"Interpreta las reglas básicas y expone los elementos históricos de cada deporte (indicadores de logro de 1.º a 3.º)",cont:"Reglas e historia del baloncesto (1.º), el béisbol y el softbol (2.º), el voleibol y el fútbol (3.º)",h:"Genially",f:"genially",u:"Diseño de infografías sobre reglamentos"},
+ {n:"Secundaria",c:"1.er ciclo (1.º a 3.º)",k:"C2",d:"Incorpora procedimientos, técnicas e instrumentos de investigación científica y tecnológica",ce:"Identifica los valores calóricos de la dieta balanceada y la necesidad de ingesta calórica según la actividad (1.º)",cont:"Alimentación sana e hidratación; valores calóricos de la dieta balanceada",h:"Google Académico",f:"scholar",u:"Búsqueda guiada de información científica",tam:"Competencia Ambiental y de la Salud: practica hábitos de alimentación sana y balanceada"},
+ {n:"Secundaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Evalúa y actúa con juicio crítico ante evidencias; incorpora técnicas de investigación científica",ce:"Interpreta los cambios físicos que permiten el reconocimiento corporal y su eficiencia motora (4.º)",cont:"Beneficios de la actividad física cardiovascular para la salud y el bienestar",h:"PubMed",f:"pubmed",u:"Consulta de evidencias científicas relacionadas con el ejercicio",tam:"Competencia Ambiental y de la Salud: valora y cuida su cuerpo"},
+ {n:"Secundaria",c:"2.º ciclo (4.º a 6.º)",k:"C1",d:"Analiza y evalúa el modelo en función de los resultados obtenidos",ce:"Valora los cambios físicos de su cuerpo y eleva la calidad de su eficiencia motora (5.º)",cont:"Mejora de la condición física durante la actividad física y deportiva",h:"Hojas de cálculo de Google",f:"sheets",u:"Elaboración de gráficos y análisis de resultados"},
+ {n:"Secundaria",c:"2.º ciclo (4.º a 6.º)",k:"C1",d:"Diseña y aplica el modelo adecuado; analiza y evalúa el modelo en función de los resultados",ce:"Ejecuta los cambios necesarios en la aplicación de la normativa, las técnicas y los implementos (5.º)",cont:"Fundamentos técnicos del atletismo y el béisbol (5.º) y del voleibol (6.º)",h:"Kinovea",f:"kinovea",u:"Análisis técnico de ejecuciones deportivas",aj:"Ajustada: Hudl Technique fue descontinuada en 2021."},
+ {n:"Secundaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Realiza actividades físicas con eficiencia y eficacia a partir del mejoramiento de sus capacidades físicas (4.º a 6.º)",cont:"Mejora de las capacidades físicas; actividad física cardiovascular",h:"Google Forms",f:"forms",u:"Registro y seguimiento de rutinas físicas"},
+ {n:"Secundaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Participa en proyectos de divulgación de resultados y avances científicos y tecnológicos",ce:"Reconoce y valora la importancia de la actividad física para su desarrollo integral y el uso del tiempo libre (6.º)",cont:"Actividad física, estilo de vida activo y uso del tiempo libre",h:"Canva",f:"canva",u:"Creación de campañas de promoción de estilos de vida saludables",tam:"Competencia Ambiental y de la Salud: practica hábitos de vida saludables"},
+ {n:"Secundaria",c:"2.º ciclo (4.º a 6.º)",k:"C2",d:"Ensaya, produce y comparte ideas con el lenguaje apropiado; utiliza la tecnología para resolver problemas",ce:"Propone variantes en la normativa y la organización del juego con herramientas tecnológicas (4.º) y medios digitales (6.º)",cont:"Reglas, variantes y modalidades de juegos y deportes",h:"Scratch",f:"scratch",u:"Diseño de proyectos interactivos relacionados con el deporte",ex:"El currículo de Educación Física no menciona la programación: esta fila es una propuesta de uso."},
+ {n:"Todos los niveles",c:"Todos los grados",k:"C2",d:"Comparte ideas científicas y tecnológicas con el lenguaje apropiado",ce:"Apoya el trabajo de todas las competencias específicas del área",cont:"Todos los contenidos curriculares",h:"Google Classroom",f:"classroom",u:"Gestión de tareas, evidencias y materiales"},
+ {n:"Todos los niveles",c:"Todos los grados",k:"C2",d:"Comparte ideas científicas y tecnológicas con el lenguaje apropiado",ce:"Apoya el trabajo de todas las competencias específicas del área",cont:"Todos los contenidos curriculares",h:"Microsoft Teams",f:"teams",u:"Comunicación y aprendizaje colaborativo"},
+ {n:"Todos los niveles",c:"Todos los grados",k:"C2",d:"Comprende los avances científicos y tecnológicos en su contexto de aplicación",ce:"Apoya el trabajo de todas las competencias específicas del área",cont:"Todos los contenidos curriculares",h:"Este repositorio",f:"",u:"Consulta permanente de recursos y herramientas"},
+ {n:"Primaria",c:"Todos los ciclos",k:"C2",d:"Comprende algunas ideas y principios científicos y tecnológicos",ce:"Apoya la evaluación de las competencias específicas del área",cont:"Todos los contenidos (repaso y evaluación formativa)",h:"Plickers",f:"plickers",u:"Preguntas de repaso sin que los estudiantes necesiten celular",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C1",d:"Explora, describe y elabora posibles explicaciones",ce:"Interpreta los cambios físicos que permiten el reconocimiento corporal y su eficiencia motora (4.º)",cont:"Cambios físicos del cuerpo y eficiencia motora",h:"Muscular System 3D",f:"muscular3d",u:"Ubicar los músculos que intervienen en un ejercicio",tam:"Competencia Ambiental y de la Salud: valora y cuida su cuerpo",ex:"El sistema muscular no aparece como contenido propio en los documentos revisados: es un contenido de apoyo. La aplicación solo está para dispositivos de Apple; consulta la alternativa en su ficha.",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C1",d:"Analiza y evalúa el modelo en función de los resultados obtenidos",ce:"Identifica los valores calóricos de la dieta balanceada y la necesidad de ingesta calórica según la actividad (1.º)",cont:"Alimentación, hidratación y gasto calórico",h:"PhET: Comida y ejercicio",f:"phet",u:"Relacionar calorías consumidas y quemadas",tam:"Competencia Ambiental y de la Salud: practica hábitos de alimentación sana y balanceada",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"C2",d:"Comprende ideas, modelos y principios científicos y tecnológicos",ce:"Apoya el trabajo de todas las competencias específicas del área",cont:"Todos los contenidos (aula invertida)",h:"Edpuzzle",f:"edpuzzle",u:"Aula invertida: videos con preguntas antes de la práctica",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Todos los contenidos (materiales alineados al currículo)",h:"Educando",f:"educando",u:"Buscar materiales alineados al currículo",nueva:true},
+ {n:"Primaria",c:"Todos los ciclos",k:"C2",d:"Comprende algunos avances tecnológicos en su contexto de aplicación",ce:"Usa herramientas tecnológicas adecuadas a su nivel de desarrollo en el aprendizaje de técnicas para actividades físicas (6.º)",cont:"El cuerpo como medio de comunicación y expresión; ritmo y movimiento; secuencias rítmicas",h:"Just Dance Now",f:"justdance",u:"Practicar el ritmo y la coordinación en sincronía con la aplicación del celular",ex:"En 4.º, las secuencias rítmicas se trabajan con recursos físicos y audiovisuales.",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Adapta cadencias rítmicas a series de movimientos con implementos y expresa emociones con su cuerpo (1.º y 4.º)",cont:"Expresión corporal y gimnasia general: ritmo, improvisación, elementos de danza y composiciones",h:"Just Dance Now",f:"justdance",u:"Introducir el ritmo y la sincronía antes de crear una coreografía",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Planificación de las clases",h:"EDUPLAN",f:"eduplan",u:"Consultar y adaptar modelos de planificación del MINERD",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Planificación y evaluación de las clases",h:"MagicSchool",f:"magicschool",u:"Generar borradores de planificación y rúbricas para revisar y adaptar",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Ensaya, produce y comparte ideas científicas y tecnológicas con el lenguaje apropiado",ce:"Expone los elementos históricos más importantes de cada deporte (indicadores de logro de cada grado)",cont:"Historia, reglas y fundamentos de los deportes",h:"Gamma",f:"gamma",u:"Armar presentaciones de apoyo a partir de notas; los estudiantes pueden usarla para exponer la historia o las reglas de un deporte",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C1",d:"Explora, describe y establece relaciones entre fenómenos",ce:"Realiza actividad física cardiovascular tomando conciencia de sus beneficios para la salud (4.º)",cont:"Control de la frecuencia cardiaca y de la actividad cardiovascular",h:"Relojes y pulseras de actividad",f:"wearables",u:"Medir el pulso antes y después del ejercicio y registrarlo",tam:"Competencia Ambiental y de la Salud: valora y cuida su cuerpo",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Comunicación con el grupo y las familias (no es un contenido de Educación Física)",h:"Google Meet o Zoom",f:"meet",u:"Reuniones en línea con estudiantes, familias y docentes",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Planificación y documentos de la clase",h:"Google Drive y Documentos",f:"drive",u:"Guardar y compartir planificaciones, guías y evidencias",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Se orienta con brújulas, mapas y GPS u otros sistemas de referencia (2.º y 5.º)",cont:"Orientación con mapas, brújula y GPS; carrera de orientación; campismo",h:"Google Maps y Google Earth",f:"earth",u:"Diseñar y medir recorridos; practicar la orientación",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Presentación de contenidos",h:"Pizarra digital interactiva (PDI)",f:"pdi",u:"Mostrar videos y dibujar jugadas o técnicas con el grupo",nueva:true},
+ {n:"Todos los niveles",c:"Todos los grados",k:"D",d:"Herramienta de apoyo al docente: no desarrolla por sí sola un componente en el estudiante",ce:"Apoya la planificación de todas las competencias específicas del área",cont:"Planificación asistida por inteligencia artificial",h:"Gemini y Gemini Notebook (antes NotebookLM)",f:"gemini",u:"Preparar borradores y resumir documentos, con revisión del docente",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Se orienta con brújulas, mapas y GPS u otros sistemas de referencia (2.º y 5.º)",cont:"Orientación con mapas, brújula y GPS; carrera de orientación; campismo",h:"Cámara del celular y Google Lens",f:"lectorqr",u:"Leer los códigos QR de los puestos de control durante una carrera de orientación",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Se orienta con brújulas, mapas y GPS u otros sistemas de referencia (2.º y 5.º)",cont:"Orientación con mapas, brújula y GPS; carrera de orientación; campismo",h:"QRCode Monkey",f:"qrmonkey",u:"Crear e imprimir los códigos QR de los puestos de control",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Se orienta con brújulas, mapas y GPS u otros sistemas de referencia (2.º y 5.º)",cont:"Orientación con mapas, brújula y GPS; carrera de orientación; campismo",h:"QR Treasure Hunt Generator",f:"classtools-qr",u:"Preparar controles con una pregunta en cada código QR",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Se orienta con brújulas, mapas y GPS u otros sistemas de referencia (2.º y 5.º)",cont:"Orientación con mapas, brújula y GPS; carrera de orientación; campismo",h:"iOrienteering",f:"iorienteering",u:"Registrar la salida, los controles y la meta con el celular, y obtener los tiempos",ex:"La aplicación está en inglés y recoge datos de la cuenta: úsala con el celular del docente (ver su ficha).",nueva:true},
+ {n:"Secundaria",c:"Todos los ciclos",k:"C2",d:"Utiliza la tecnología para comunicarse y resolver problemas",ce:"Se orienta con brújulas, mapas y GPS u otros sistemas de referencia (2.º y 5.º)",cont:"Orientación con mapas, brújula y GPS; carrera de orientación; campismo",h:"Barkoder",f:"barkoder",u:"Leer los códigos y exportar la lista a un archivo .csv (iPhone y iPad)",nueva:true}
+];
+
+function renderMapa(){
+  var tb=$("mapaCuerpo"); tb.innerHTML="";
+  var nv=$("mNivel").value;
+  MAPA.filter(function(r){return !nv || r.n===nv}).forEach(function(r){
+    var tr=el("tr",{class:r.nueva?"nueva":""});
+    tr.appendChild(el("td",{text:r.n+" · "+r.c}));
+    var t2=el("td",{class:"comp"});
+    t2.appendChild(el("b",{text:r.k==="D"?"Apoyo al docente":(r.k==="C1"?"Componente 1":"Componente 2")}));
+    t2.appendChild(document.createTextNode(r.d));
+    t2.appendChild(el("span",{class:"ajuste",text:"En Educación Física: "+r.ce}));
+    if(r.tam) t2.appendChild(el("span",{class:"ajuste",text:"También: "+r.tam}));
+    if(r.ex) t2.appendChild(el("span",{class:"ajuste",text:r.ex}));
+    tr.appendChild(t2);
+    tr.appendChild(el("td",{text:r.cont}));
+    var td=el("td");
+    if(r.f){
+      var b=el("button",{class:"linkficha",type:"button",text:r.h});
+      b.addEventListener("click",function(){
+        estado.cat=""; estado.q=r.h.split(" (")[0].split(":")[0].split(" o ")[0]; $("q").value=estado.q; render();
+        $("tituloRes").scrollIntoView({block:"start"});
+      });
+      td.appendChild(b);
+    } else { td.appendChild(document.createTextNode(r.h)); }
+    if(r.aj) td.appendChild(el("span",{class:"ajuste",text:r.aj}));
+    tr.appendChild(td);
+    tr.appendChild(el("td",{text:r.u}));
+    tb.appendChild(tr);
+  });
+}
+$("mNivel").addEventListener("change",renderMapa);
+renderMapa();
+</script>
+</body>
+</html>
